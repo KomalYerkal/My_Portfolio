@@ -6,262 +6,272 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Komal Yerkal | IT Student Portfolio</title>
     <meta name="description"
-        content="Komal Yerkal - IT Student at MIT Academy of Engineering. Aspiring Full-Stack Developer showcasing projects, skills, and certifications.">
+        content="Komal Yerkal - IT Student at MIT Academy of Engineering, Alandi. Aspiring Full-Stack Developer.">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;600;700&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
-    <!-- Animated Background -->
-    <div class="animated-bg">
-        <div class="wave wave1"></div>
-        <div class="wave wave2"></div>
-        <div class="wave wave3"></div>
-    </div>
-
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="logo">Komal<span class="highlight">.</span></div>
-            <div class="nav-menu" id="navMenu">
-                <a href="#home" class="nav-item active">Home</a>
-                <a href="#about" class="nav-item">About</a>
-                <a href="#skills" class="nav-item">Skills</a>
-                <a href="#projects" class="nav-item">Projects</a>
-                <a href="#certifications" class="nav-item">Certifications</a>
-                <a href="#contact" class="nav-item">Contact</a>
-            </div>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+    <nav class="nav-bar">
+        <div class="nav-logo">KOMAL YERKAL</div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#certifications" class="nav-link">Certifications</a>
+            <a href="#contact" class="nav-link">Contact</a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <div class="greeting">Hello, I'm</div>
-                    <h1 class="hero-name">Komal Yerkal</h1>
-                    <p class="hero-title">IT Student | Aspiring Full-Stack Developer</p>
-                    <p class="hero-description">
-                        Passionate about building innovative web solutions and solving real-world problems through
-                        technology.
-                    </p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">View Projects</a>
-                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-                    </div>
-                    <div class="social-links">
-                        <a href="mailto:isaaz200623@gmail.com" class="social-icon" title="Email">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                                </path>
-                                <polyline points="22,6 12,13 2,6"></polyline>
-                            </svg>
-                        </a>
-                        <a href="#" class="social-icon" id="githubLink" title="GitHub">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                            </svg>
-                        </a>
-                        <a href="#" class="social-icon" id="linkedinLink" title="LinkedIn">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <div class="image-wrapper">
-                        <img src="profile.jpg" alt="Komal Yerkal">
-                        <div class="image-border"></div>
-                    </div>
-                </div>
+    <!-- Home Section with Animated Background -->
+    <section id="home" class="home-section">
+        <!-- Animated Particles Background -->
+        <div class="particles-bg">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <div class="scroll-text-container">
+            <div class="scroll-text">
+                <span class="scroll-text-item">CREATIVE DEVELOPER</span>
+                <span class="scroll-text-item">PROBLEM SOLVER</span>
+                <span class="scroll-text-item">TECH ENTHUSIAST</span>
+                <span class="scroll-text-item">FULL-STACK ASPIRANT</span>
+                <span class="scroll-text-item">CREATIVE DEVELOPER</span>
+                <span class="scroll-text-item">PROBLEM SOLVER</span>
             </div>
+        </div>
+
+        <div class="profile-image-container">
+            <div class="profile-glow"></div>
+            <img src="profile.jpeg" alt="Komal Yerkal" class="profile-image">
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line">KOMAL</span>
+                <span class="title-line">YERKAL</span>
+            </h1>
+            <p class="hero-subtitle">IT Student | Aspiring Full-Stack Developer | Problem Solver</p>
+            <div class="hero-cta">
+                <button class="cta-button primary"
+                    onclick="document.querySelector('#projects').scrollIntoView({behavior: 'smooth'})">Explore
+                    Work</button>
+                <button class="cta-button secondary"
+                    onclick="document.querySelector('#contact').scrollIntoView({behavior: 'smooth'})">Get in
+                    Touch</button>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>SCROLL</span>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-subtitle">Get to know me better</p>
+    <section id="about" class="about-section">
+        <h2 class="section-title">ABOUT ME</h2>
+        <div class="about-container">
+            <div class="about-photo-card glass-card">
+                <img src="profile.jpeg" alt="Komal Yerkal" class="about-photo">
+                <h3>Komal Machhindra Yerkal</h3>
+                <p class="about-role">IT Student @ MIT AOE, Alandi</p>
             </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-intro">
-                        I'm <strong>Komal Machhindra Yerkal</strong>, a curious and passionate Information Technology
-                        student at <strong>MIT Academy of Engineering, Alandi</strong>.
-                    </p>
-                    <p>
-                        I love problem-solving and discovering how technology can make a difference in people's lives.
-                        My journey began with wondering how websites work, which sparked my passion for web development.
-                    </p>
-                    <p>
-                        I enjoy learning Python, C, HTML, CSS, JavaScript, SQL, Git and regularly practice coding on
-                        platforms like <strong>Codetantra</strong> and <strong>GeeksforGeeks</strong>.
-                    </p>
-                    <p>
-                        In my free time, I love traveling in nature — it refreshes my mind and inspires creativity that
-                        reflects in my work.
-                    </p>
-                    <div class="quote">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" class="quote-icon">
-                            <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
-                        </svg>
-                        <p>Keep learning. Keep building. The journey matters as much as the destination.</p>
-                    </div>
+            <div class="about-content-grid">
+                <div class="bento-card glass-card">
+                    <div class="card-icon">👩‍💻</div>
+                    <h3>Who I Am</h3>
+                    <p>A curious and passionate Information Technology student who loves problem-solving and discovering
+                        how technology can make a difference in people's lives.</p>
                 </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <div class="stat-icon">🎓</div>
-                        <div class="stat-value">2nd Year</div>
-                        <div class="stat-label">IT Student</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">🏆</div>
-                        <div class="stat-value">7+</div>
-                        <div class="stat-label">Certifications</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">💻</div>
-                        <div class="stat-value">Daily</div>
-                        <div class="stat-label">Coding Practice</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">🚀</div>
-                        <div class="stat-value">Full-Stack</div>
-                        <div class="stat-label">Goal</div>
-                    </div>
+
+                <div class="bento-card glass-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Education</h3>
+                    <div class="stat-number">2nd</div>
+                    <p>Year IT Student</p>
+                </div>
+
+                <div class="bento-card glass-card">
+                    <div class="card-icon">🏆</div>
+                    <h3>Certifications</h3>
+                    <div class="stat-number">10+</div>
+                    <p>Professional Certificates</p>
+                </div>
+
+                <div class="bento-card glass-card">
+                    <div class="card-icon">💻</div>
+                    <h3>Practice</h3>
+                    <div class="stat-number">Daily</div>
+                    <p>Codetantra & GeeksforGeeks</p>
+                </div>
+
+                <div class="bento-card card-wide glass-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Aspiration & Philosophy</h3>
+                    <p>I aspire to become a full-stack developer and work on meaningful real-world projects. I'm
+                        actively seeking internship opportunities. In my free time, I love traveling in nature — it
+                        refreshes my mind and inspires creativity. <em>"Keep learning. Keep building. The journey
+                            matters as much as the destination."</em></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Skills & Technologies</h2>
-                <p class="section-subtitle">Tools and languages I work with</p>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="category-title">Programming Languages</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-icon">🐍</span>
+    <!-- Skills Section with Progress Bars -->
+    <section id="skills" class="skills-section">
+        <h2 class="section-title">SKILLS & EXPERTISE</h2>
+        <div class="skills-grid">
+            <div class="skill-category glass-card">
+                <h3 class="category-title">💻 Programming Languages</h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                                alt="Python" class="skill-logo">
                             <span class="skill-name">Python</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
+                            <span class="skill-percent">85%</span>
                         </div>
-                        <div class="skill-item">
-                            <span class="skill-icon">⚙️</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C"
+                                class="skill-logo">
                             <span class="skill-name">C</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
+                            <span class="skill-percent">75%</span>
                         </div>
-                        <div class="skill-item">
-                            <span class="skill-icon">☕</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                                alt="Java" class="skill-logo">
                             <span class="skill-name">Java</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
+                            <span class="skill-percent">70%</span>
                         </div>
-                        <div class="skill-item">
-                            <span class="skill-icon">➕</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
+                                alt="C++" class="skill-logo">
                             <span class="skill-name">C++</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="70"></div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="skill-category">
-                    <h3 class="category-title">Web Development</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-icon">🌐</span>
+            <div class="skill-category glass-card">
+                <h3 class="category-title">🌐 Web Development</h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                                alt="HTML5" class="skill-logo">
                             <span class="skill-name">HTML5</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
+                            <span class="skill-percent">90%</span>
                         </div>
-                        <div class="skill-item">
-                            <span class="skill-icon">🎨</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                                alt="CSS3" class="skill-logo">
                             <span class="skill-name">CSS3</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
+                            <span class="skill-percent">85%</span>
                         </div>
-                        <div class="skill-item">
-                            <span class="skill-icon">⚡</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                                alt="JavaScript" class="skill-logo">
                             <span class="skill-name">JavaScript</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80"></div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="skill-category">
-                    <h3 class="category-title">Databases</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-icon">🗄️</span>
+            <div class="skill-category glass-card">
+                <h3 class="category-title">🗄️ Databases</h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                                alt="MySQL" class="skill-logo">
                             <span class="skill-name">MySQL</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
+                            <span class="skill-percent">80%</span>
                         </div>
-                        <div class="skill-item">
-                            <span class="skill-icon">🍃</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
+                                alt="MongoDB" class="skill-logo">
                             <span class="skill-name">MongoDB</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="70"></div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="skill-category">
-                    <h3 class="category-title">Tools & Others</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <span class="skill-icon">📚</span>
+            <div class="skill-category glass-card">
+                <h3 class="category-title">🛠️ Tools & Others</h3>
+                <div class="skill-items">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"
+                                class="skill-logo">
                             <span class="skill-name">Git</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
+                            <span class="skill-percent">75%</span>
                         </div>
-                        <div class="skill-item">
-                            <span class="skill-icon">💻</span>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                                alt="VS Code" class="skill-logo">
                             <span class="skill-name">VS Code</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
+                            <span class="skill-percent">90%</span>
                         </div>
-                        <div class="skill-item">
-                            <span class="skill-icon">📊</span>
-                            <span class="skill-name">Tableau</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="65"></div>
-                            </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="90"></div>
                         </div>
                     </div>
                 </div>
@@ -270,205 +280,293 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Some of my recent work</p>
+    <section id="projects" class="projects-section">
+        <h2 class="section-title">INTERNSHIPS & PROJECTS</h2>
+        <div class="projects-container">
+            <!-- Cisco Cybersecurity -->
+            <div class="project-card" data-index="0">
+                <div class="project-image">
+                    <img src="project1.jpg" alt="Cisco Cybersecurity Internship">
+                    <div class="project-overlay">
+                        <div class="overlay-content">
+                            <h4>View Details</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Cisco Cybersecurity Internship</h3>
+                    <p class="project-description">Completed comprehensive cybersecurity training through Cisco
+                        Networking Academy. Gained hands-on experience in network security, threat analysis, and
+                        security protocols using Cisco Packet Tracer.</p>
+                    <div class="project-tags">
+                        <span class="tag">Cybersecurity</span>
+                        <span class="tag">Cisco Packet Tracer</span>
+                        <span class="tag">Network Security</span>
+                        <span class="tag">AICTE Certified</span>
+                    </div>
+                    <div class="project-links">
+                        <button class="project-btn" onclick="window.open('AICTE Certificate.pdf', '_blank')">📜
+                            Certificate</button>
+                        <button class="project-btn" onclick="window.open('Project_Komal_Y.pdf', '_blank')">📄 Problem
+                            Statement</button>
+                        <button class="project-btn" onclick="window.open('Topology_Komal_Y.pkt', '_blank')">🔧 Packet
+                            Tracer File</button>
+                        <button class="project-btn" onclick="window.open('https://www.netacad.com', '_blank')">🌐 Cisco
+                            NetAcad</button>
+                    </div>
+                </div>
             </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="project1.jpg" alt="Project 1">
-                        <div class="project-overlay">
-                            <button class="view-project-btn">View Details</button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Student Management System</h3>
-                        <p class="project-description">A comprehensive web-based system to manage student records,
-                            attendance, and grades with an intuitive admin dashboard.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">MySQL</span>
-                            <span class="tag">HTML/CSS</span>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="project2.jpg" alt="Project 2">
-                        <div class="project-overlay">
-                            <button class="view-project-btn">View Details</button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Portfolio Website</h3>
-                        <p class="project-description">Modern, responsive portfolio website featuring cutting-edge
-                            design and smooth animations to showcase professional work.</p>
-                        <div class="project-tags">
-                            <span class="tag">HTML5</span>
-                            <span class="tag">CSS3</span>
-                            <span class="tag">JavaScript</span>
+            <!-- EduSkills -->
+            <div class="project-card" data-index="1">
+                <div class="project-image">
+                    <img src="project2.jpg" alt="EduSkills Employability Internship">
+                    <div class="project-overlay">
+                        <div class="overlay-content">
+                            <h4>View Details</h4>
                         </div>
                     </div>
                 </div>
+                <div class="project-info">
+                    <h3 class="project-title">Employability Skills - Job Ready Program</h3>
+                    <p class="project-description">Successfully completed virtual internship focused on developing
+                        essential employability skills including communication, teamwork, problem-solving, and
+                        professional development. Supported by Wadhwani Foundation through EduSkills platform.</p>
+                    <div class="project-tags">
+                        <span class="tag">EduSkills</span>
+                        <span class="tag">Wadhwani Foundation</span>
+                        <span class="tag">Soft Skills</span>
+                        <span class="tag">Professional Development</span>
+                    </div>
+                    <div class="project-links">
+                        <button class="project-btn"
+                            onclick="window.open('Employability Skill Certificate.pdf', '_blank')">📜
+                            Certificate</button>
+                        <button class="project-btn"
+                            onclick="window.open('https://eduskillsfoundation.org', '_blank')">🌐 Visit
+                            EduSkills</button>
+                    </div>
+                </div>
+            </div>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="project3.jpg" alt="Project 3">
-                        <div class="project-overlay">
-                            <button class="view-project-btn">View Details</button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Weather Dashboard</h3>
-                        <p class="project-description">Real-time weather application with location-based forecasts,
-                            interactive maps, and detailed weather analytics.</p>
-                        <div class="project-tags">
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">API</span>
-                            <span class="tag">CSS3</span>
+            <!-- Drone Technology -->
+            <div class="project-card" data-index="2">
+                <div class="project-image">
+                    <img src="project3.jpg" alt="Drone Technology Project">
+                    <div class="project-overlay">
+                        <div class="overlay-content">
+                            <h4>View Details</h4>
                         </div>
                     </div>
                 </div>
+                <div class="project-info">
+                    <h3 class="project-title">Drone Delivery Application</h3>
+                    <p class="project-description">Developed an innovative drone-based delivery system exploring
+                        real-world applications of unmanned aerial vehicles. The project demonstrates autonomous
+                        navigation, package handling, and delivery optimization using modern drone technology.</p>
+                    <div class="project-tags">
+                        <span class="tag">Drone Technology</span>
+                        <span class="tag">IoT</span>
+                        <span class="tag">Automation</span>
+                        <span class="tag">Innovation</span>
+                    </div>
+                    <div class="project-links">
+                        <button class="project-btn"
+                            onclick="document.getElementById('droneVideo').style.display='block'; document.getElementById('droneVideo').play()">▶️
+                            Watch Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drone Video Modal -->
+        <div id="droneVideo" class="video-modal"
+            onclick="this.style.display='none'; this.querySelector('video').pause()">
+            <div class="video-container" onclick="event.stopPropagation()">
+                <button class="close-video"
+                    onclick="document.getElementById('droneVideo').style.display='none'; document.getElementById('droneVideo').querySelector('video').pause()">✕</button>
+                <video controls width="100%">
+                    <source src="drone.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
         </div>
     </section>
 
     <!-- Certifications Section -->
-    <section id="certifications" class="certifications">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Certifications & Achievements</h2>
-                <p class="section-subtitle">My learning journey</p>
+    <section id="certifications" class="certifications-section">
+        <h2 class="section-title">CERTIFICATIONS</h2>
+        <div class="cert-grid">
+            <div class="cert-card glass-card" onclick="window.open('AICTE Certificate.pdf', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">🔐</div>
+                <h3 class="cert-title">Cisco Cybersecurity</h3>
+                <p class="cert-issuer">AICTE / Cisco Networking Academy</p>
+                <p class="cert-year">2024</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('AICTE Certificate.pdf', '_blank')">View
+                    Certificate</button>
             </div>
-            <div class="cert-grid">
-                <div class="cert-card">
-                    <div class="cert-icon">🎓</div>
-                    <h3 class="cert-title">Oracle SQL</h3>
-                    <p class="cert-issuer">Oracle Academy</p>
-                    <p class="cert-year">2024</p>
-                    <button class="cert-view-btn">View Certificate</button>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">🐍</div>
-                    <h3 class="cert-title">Python Programming 1</h3>
-                    <p class="cert-issuer">Certified Course</p>
-                    <p class="cert-year">2024</p>
-                    <button class="cert-view-btn">View Certificate</button>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">🐍</div>
-                    <h3 class="cert-title">Python Programming 2</h3>
-                    <p class="cert-issuer">Certified Course</p>
-                    <p class="cert-year">2024</p>
-                    <button class="cert-view-btn">View Certificate</button>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">🤖</div>
-                    <h3 class="cert-title">Artificial Intelligence</h3>
-                    <p class="cert-issuer">AI Certification Program</p>
-                    <p class="cert-year">2024</p>
-                    <button class="cert-view-btn">View Certificate</button>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">📜</div>
-                    <h3 class="cert-title">SSC (10th)</h3>
-                    <p class="cert-issuer">Maharashtra Board</p>
-                    <p class="cert-year">Completed</p>
-                    <button class="cert-view-btn">View Certificate</button>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">📜</div>
-                    <h3 class="cert-title">HSC (12th)</h3>
-                    <p class="cert-issuer">Maharashtra Board</p>
-                    <p class="cert-year">Completed</p>
-                    <button class="cert-view-btn">View Certificate</button>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">🎯</div>
-                    <h3 class="cert-title">MHT-CET</h3>
-                    <p class="cert-issuer">Engineering Entrance</p>
-                    <p class="cert-year">Qualified</p>
-                    <button class="cert-view-btn">View Certificate</button>
-                </div>
+            <div class="cert-card glass-card" onclick="window.open('Oracle sql certificate.png', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">🎓</div>
+                <h3 class="cert-title">Oracle SQL</h3>
+                <p class="cert-issuer">Oracle Academy</p>
+                <p class="cert-year">2024</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('Oracle sql certificate.png', '_blank')">View
+                    Certificate</button>
+            </div>
+            <div class="cert-card glass-card" onclick="window.open('Employability Skill Certificate.pdf', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">💼</div>
+                <h3 class="cert-title">Employability Skills</h3>
+                <p class="cert-issuer">EduSkills Foundation</p>
+                <p class="cert-year">2024</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('Employability Skill Certificate.pdf', '_blank')">View
+                    Certificate</button>
+            </div>
+            <div class="cert-card glass-card" onclick="window.open('Wadhwani Foundation Certificate.pdf', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">🏆</div>
+                <h3 class="cert-title">Job Ready Program</h3>
+                <p class="cert-issuer">Wadhwani Foundation</p>
+                <p class="cert-year">2024</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('Wadhwani Foundation Certificate.pdf', '_blank')">View
+                    Certificate</button>
+            </div>
+            <div class="cert-card glass-card"
+                onclick="window.open('Introduction_to_Modern_AI_certificate_isaaz200623-gmail-com_098b2107-2595-49d1-82ae-d28430534795.pdf', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">🤖</div>
+                <h3 class="cert-title">Modern AI Introduction</h3>
+                <p class="cert-issuer">AI Certification Program</p>
+                <p class="cert-year">2024</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('Introduction_to_Modern_AI_certificate_isaaz200623-gmail-com_098b2107-2595-49d1-82ae-d28430534795.pdf', '_blank')">View
+                    Certificate</button>
+            </div>
+            <div class="cert-card glass-card" onclick="window.open('Great Learning Certificate.pdf', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">📚</div>
+                <h3 class="cert-title">Great Learning Course</h3>
+                <p class="cert-issuer">Great Learning</p>
+                <p class="cert-year">2024</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('Great Learning Certificate.pdf', '_blank')">View
+                    Certificate</button>
+            </div>
+            <div class="cert-card glass-card" onclick="window.open('IoT Architectural Engineering.pdf', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">🌐</div>
+                <h3 class="cert-title">IoT Architecture</h3>
+                <p class="cert-issuer">IoT Engineering Program</p>
+                <p class="cert-year">2024</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('IoT Architectural Engineering.pdf', '_blank')">View
+                    Certificate</button>
+            </div>
+            <div class="cert-card glass-card" onclick="window.open('Scaler Certificate.png', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">💻</div>
+                <h3 class="cert-title">Scaler Program</h3>
+                <p class="cert-issuer">Scaler Academy</p>
+                <p class="cert-year">2024</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('Scaler Certificate.png', '_blank')">View
+                    Certificate</button>
+            </div>
+            <div class="cert-card glass-card" onclick="window.open('komal 10th marksheet.pdf', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">📜</div>
+                <h3 class="cert-title">SSC (10th)</h3>
+                <p class="cert-issuer">Maharashtra Board</p>
+                <p class="cert-year">Completed</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('komal 10th marksheet.pdf', '_blank')">View
+                    Marksheet</button>
+            </div>
+            <div class="cert-card glass-card" onclick="window.open('komal 12th marksheet.pdf', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">📜</div>
+                <h3 class="cert-title">HSC (12th)</h3>
+                <p class="cert-issuer">Maharashtra Board</p>
+                <p class="cert-year">Completed</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('komal 12th marksheet.pdf', '_blank')">View
+                    Marksheet</button>
+            </div>
+            <div class="cert-card glass-card" onclick="window.open('komal cet result.pdf', '_blank')"
+                style="cursor: pointer;">
+                <div class="cert-icon">🎯</div>
+                <h3 class="cert-title">MHT-CET</h3>
+                <p class="cert-issuer">Engineering Entrance</p>
+                <p class="cert-year">Qualified</p>
+                <button class="cert-view-btn"
+                    onclick="event.stopPropagation(); window.open('komal cet result.pdf', '_blank')">View
+                    Result</button>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-subtitle">Let's work together!</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Let's Connect</h3>
-                    <p>I'm currently seeking internship opportunities and open to collaborating on exciting projects.
-                        Feel free to reach out!</p>
-                    <div class="contact-items">
-                        <div class="contact-item">
-                            <div class="contact-icon">📧</div>
-                            <div>
-                                <h4>Email</h4>
-                                <a href="mailto:isaaz200623@gmail.com">isaaz200623@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">📍</div>
-                            <div>
-                                <h4>Location</h4>
-                                <p>Alandi, Maharashtra, India</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">🎓</div>
-                            <div>
-                                <h4>Education</h4>
-                                <p>MIT Academy of Engineering</p>
-                            </div>
-                        </div>
+    <!-- Contact Section - Social Links -->
+    <section id="contact" class="contact-section">
+        <h2 class="section-title">LET'S CONNECT</h2>
+        <div class="contact-container">
+            <p class="contact-intro">Feel free to reach out to me through any of these platforms!</p>
+
+            <div class="social-grid">
+                <a href="mailto:isaaz200623@gmail.com" class="social-card glass-card">
+                    <div class="social-icon-wrapper">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg>
                     </div>
-                </div>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <input type="text" class="form-input" placeholder="Your Name" required>
+                    <h3>Email</h3>
+                    <p>isaaz200623@gmail.com</p>
+                </a>
+
+                <a href="https://github.com/komalyerkal" target="_blank" rel="noopener noreferrer"
+                    class="social-card glass-card">
+                    <div class="social-icon-wrapper">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
                     </div>
-                    <div class="form-group">
-                        <input type="email" class="form-input" placeholder="Your Email" required>
+                    <h3>GitHub</h3>
+                    <p>@komalyerkal</p>
+                </a>
+
+                <a href="https://linkedin.com/in/komalyerkal" target="_blank" rel="noopener noreferrer"
+                    class="social-card glass-card">
+                    <div class="social-icon-wrapper">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
                     </div>
-                    <div class="form-group">
-                        <input type="text" class="form-input" placeholder="Subject" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea class="form-input" rows="5" placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-block">Send Message</button>
-                </form>
+                    <h3>LinkedIn</h3>
+                    <p>Komal Yerkal</p>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2026 Komal Yerkal. All rights reserved.</p>
-                <p>Designed & Built with 💙 by Komal</p>
+        <div class="footer-content">
+            <p>&copy; 2026 Komal Yerkal. Crafted with precision and passion.</p>
+            <div class="footer-links">
+                <a href="mailto:isaaz200623@gmail.com">Email</a>
+                <a href="https://github.com/komalyerkal" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/komalyerkal" target="_blank">LinkedIn</a>
             </div>
         </div>
     </footer>
-
-    <!-- Scroll to Top Button -->
-    <button class="scroll-top" id="scrollTop">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
-    </button>
 
     <script src="script.js"></script>
 </body>
