@@ -1,5 +1,5 @@
 // ==========================================
-// ULTRA ENHANCED PORTFOLIO - ALL ANIMATIONS
+// ULTRA ENHANCED PORTFOLIO - SCRIPT.JS
 // ==========================================
 
 // ==========================================
@@ -48,8 +48,6 @@ class CursorTrail {
         requestAnimationFrame(() => this.animate());
     }
 }
-
-// Initialize cursor trail
 const cursorTrail = new CursorTrail();
 
 // ==========================================
@@ -58,7 +56,6 @@ const cursorTrail = new CursorTrail();
 function typeWriter(element, text, speed = 100) {
     let i = 0;
     element.textContent = '';
-
     function type() {
         if (i < text.length) {
             element.textContent += text.charAt(i);
@@ -69,7 +66,6 @@ function typeWriter(element, text, speed = 100) {
     type();
 }
 
-// Apply typing effect when page loads
 window.addEventListener('load', () => {
     const titleLines = document.querySelectorAll('.title-line');
     if (titleLines.length >= 2) {
@@ -88,384 +84,306 @@ window.addEventListener('load', () => {
 function updateScrollProgress() {
     const scrollProgress = document.querySelector('.scroll-progress');
     if (!scrollProgress) return;
-
     const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     const scrolled = (window.pageYOffset / windowHeight) * 100;
     scrollProgress.style.width = scrolled + '%';
 }
-
 window.addEventListener('scroll', updateScrollProgress);
 
-// Create scroll progress bar
-document.addEventListener('DOMContentLoaded', () => {
-    const progressBar = document.createElement('div');
-    progressBar.className = 'scroll-progress-container';
-    progressBar.innerHTML = '<div class="scroll-progress"></div>';
-    document.body.appendChild(progressBar);
-});
-
 // ==========================================
-// 4. COUNTER ANIMATIONS FOR STATS
+// 4. CIRCULAR SKILLS ANIMATION
 // ==========================================
-function animateCounter(element, target, duration = 2000) {
-    let start = 0;
-    const increment = target / (duration / 16);
+function animateCircularProgress() {
+    const circles = document.querySelectorAll('.progress-ring-circle');
 
-    function updateCounter() {
-        start += increment;
-        if (start < target) {
-            element.textContent = Math.floor(start);
-            requestAnimationFrame(updateCounter);
-        } else {
-            element.textContent = target;
-        }
-    }
-    updateCounter();
-}
+    circles.forEach(circle => {
+        const radius = circle.r.baseVal.value;
+        const circumference = radius * 2 * Math.PI;
+        const percent = circle.getAttribute('data-progress');
+        const offset = circumference - (percent / 100) * circumference;
 
-const observeCounters = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const statNumber = entry.target;
-            const text = statNumber.textContent;
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        circle.style.strokeDashoffset = circumference;
 
-            // Extract number if it contains one
-            const match = text.match(/\d+/);
-            if (match) {
-                const targetNumber = parseInt(match[0]);
-                const suffix = text.replace(/\d+/, '');
-
-                let current = 0;
-                const duration = 2000;
-                const increment = targetNumber / (duration / 16);
-
-                function update() {
-                    current += increment;
-                    if (current < targetNumber) {
-                        statNumber.textContent = Math.floor(current) + suffix;
-                        requestAnimationFrame(update);
-                    } else {
-                        statNumber.textContent = targetNumber + suffix;
-                    }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        circle.style.strokeDashoffset = offset;
+                    }, 200);
+                    observer.unobserve(entry.target);
                 }
-                update();
-            }
-            observeCounters.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.5 });
-
-document.querySelectorAll('.stat-number').forEach(stat => {
-    observeCounters.observe(stat);
-});
-
-// ==========================================
-// 5. MAGNETIC BUTTON EFFECT
-// ==========================================
-document.querySelectorAll('.cta-button, .project-btn, .cert-view-btn').forEach(button => {
-    button.addEventListener('mousemove', (e) => {
-        const rect = button.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-
-        button.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-    });
-
-    button.addEventListener('mouseleave', () => {
-        button.style.transform = 'translate(0, 0)';
-    });
-});
-
-// ==========================================
-// 6. GLITCH EFFECT ON PROFILE IMAGE
-// ==========================================
-const profileImage = document.querySelector('.profile-image');
-if (profileImage) {
-    let glitchInterval;
-
-    profileImage.addEventListener('mouseenter', () => {
-        let count = 0;
-        glitchInterval = setInterval(() => {
-            if (count < 5) {
-                profileImage.classList.add('glitch');
-                setTimeout(() => {
-                    profileImage.classList.remove('glitch');
-                }, 100);
-                count++;
-            } else {
-                clearInterval(glitchInterval);
-            }
-        }, 200);
-    });
-
-    // 3D tilt effect
-    profileImage.addEventListener('mousemove', (e) => {
-        const rect = profileImage.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-
-        profileImage.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
-    });
-
-    profileImage.addEventListener('mouseleave', () => {
-        profileImage.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
-        clearInterval(glitchInterval);
-    });
-}
-
-// ==========================================
-// 7. FLOATING TECH ICONS
-// ==========================================
-function createFloatingIcons() {
-    const icons = ['{ }', '</>', '< >', '[ ]', '( )', '01', '10', 'fn', 'var', 'let'];
-    const container = document.querySelector('.home-section');
-
-    if (!container) return;
-
-    for (let i = 0; i < 15; i++) {
-        const icon = document.createElement('div');
-        icon.className = 'floating-icon';
-        icon.textContent = icons[Math.floor(Math.random() * icons.length)];
-        icon.style.left = Math.random() * 100 + '%';
-        icon.style.top = Math.random() * 100 + '%';
-        icon.style.animationDelay = Math.random() * 5 + 's';
-        icon.style.animationDuration = (10 + Math.random() * 10) + 's';
-        container.appendChild(icon);
-    }
-}
-
-document.addEventListener('DOMContentLoaded', createFloatingIcons);
-
-// ==========================================
-// 8. GRADIENT BORDER ANIMATION
-// ==========================================
-document.querySelectorAll('.glass-card').forEach(card => {
-    card.addEventListener('mouseenter', function () {
-        this.classList.add('gradient-border');
-    });
-
-    card.addEventListener('mouseleave', function () {
-        this.classList.remove('gradient-border');
-    });
-});
-
-// ==========================================
-// SKILL PROGRESS BARS ANIMATION
-// ==========================================
-const observeSkills = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const progressBars = entry.target.querySelectorAll('.skill-progress');
-            progressBars.forEach(bar => {
-                const progress = bar.getAttribute('data-progress');
-                setTimeout(() => {
-                    bar.style.width = progress + '%';
-                }, 200);
             });
-            observeSkills.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.3 });
+        }, { threshold: 0.5 });
 
-const skillsSection = document.querySelector('.skills-section');
-if (skillsSection) {
-    observeSkills.observe(skillsSection);
+        observer.observe(circle);
+    });
 }
+document.addEventListener('DOMContentLoaded', animateCircularProgress);
 
 // ==========================================
-// PARALLAX EFFECT FOR PROJECTS
+// 5. CIRCULAR SCROLL PROGRESS BUTTON & ACTIVE NAV
 // ==========================================
-window.addEventListener('scroll', () => {
-    const projectCards = document.querySelectorAll('.project-card');
-    projectCards.forEach((card, index) => {
-        const rect = card.getBoundingClientRect();
-        const scrolled = window.pageYOffset;
+document.addEventListener('DOMContentLoaded', () => {
+    const progressPath = document.querySelector('.scroll-top-progress path');
+    if (!progressPath) return;
 
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-            const image = card.querySelector('.project-image');
-            if (image) {
-                const speed = 0.3;
-                const yPos = -(rect.top * speed);
-                image.style.transform = `translateY(${yPos}px)`;
+    const pathLength = progressPath.getTotalLength();
+    progressPath.style.transition = 'none';
+    progressPath.style.strokeDasharray = `${pathLength} ${pathLength}`;
+    progressPath.style.strokeDashoffset = pathLength;
+    progressPath.getBoundingClientRect();
+    progressPath.style.transition = 'stroke-dashoffset 10ms linear';
+
+    const scrollUpdate = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.body.scrollHeight - window.innerHeight;
+        const scrollPercentage = (scrollTop * 100) / docHeight;
+        const drawLength = pathLength - (scrollPercentage * pathLength) / 100;
+
+        progressPath.style.strokeDashoffset = Math.max(0, drawLength);
+
+        const scrollBtn = document.querySelector('.scroll-top-progress');
+        if (scrollTop > 50) {
+            scrollBtn.classList.add('active-progress');
+        } else {
+            scrollBtn.classList.remove('active-progress');
+        }
+
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        let currentSection = '';
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                currentSection = section.getAttribute('id');
             }
-        }
-    });
+        });
 
-    // Parallax for particles
-    const particles = document.querySelectorAll('.particle');
-    particles.forEach((particle, index) => {
-        const speed = 0.1 + (index * 0.05);
-        const yPos = window.pageYOffset * speed;
-        particle.style.transform = `translateY(${yPos}px)`;
-    });
-});
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(currentSection)) {
+                link.classList.add('active');
+            }
+        });
+    };
 
-// ==========================================
-// SCROLL ANIMATIONS FOR ELEMENTS
-// ==========================================
-const observeElements = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.bento-card, .cert-card, .project-card, .skill-category, .social-card').forEach(card => {
-    observeElements.observe(card);
-});
-
-// ==========================================
-// NAVBAR ACTIVE LINK & BACKGROUND
-// ==========================================
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-
-        if (window.pageYOffset >= sectionTop - 150) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-
-    // Navbar background
-    const navbar = document.querySelector('.nav-bar');
-    if (window.scrollY > 100) {
-        navbar.style.background = 'rgba(10, 10, 15, 0.98)';
-        navbar.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.5)';
-    } else {
-        navbar.style.background = 'rgba(10, 10, 15, 0.95)';
-        navbar.style.boxShadow = 'none';
-    }
-});
-
-// ==========================================
-// SMOOTH SCROLLING
-// ==========================================
-document.querySelectorAll('.nav-link, a[href^="#"]').forEach(link => {
-    link.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href && href.startsWith('#')) {
+    window.addEventListener('scroll', scrollUpdate);
+    const progressBtn = document.querySelector('.scroll-top-progress');
+    if (progressBtn) {
+        progressBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            const targetId = href;
-            const targetSection = document.querySelector(targetId);
-            if (targetSection) {
-                const offsetTop = targetSection.offsetTop - 80;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        }
-    });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+    scrollUpdate();
 });
 
 // ==========================================
-// VIDEO MODAL CONTROLS
+// 6. 3D TILT EFFECT
 // ==========================================
-const videoModal = document.getElementById('droneVideo');
-if (videoModal) {
-    videoModal.addEventListener('click', function (e) {
-        if (e.target === this) {
-            this.style.display = 'none';
-            const video = this.querySelector('video');
-            if (video) {
-                video.pause();
-                video.currentTime = 0;
-            }
-        }
-    });
+class VanillaTilt {
+    constructor(element) {
+        this.element = element;
+        this.container = element.closest('.project-card') || element;
+        this.width = this.element.offsetWidth;
+        this.height = this.element.offsetHeight;
+        this.timeout = null;
 
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && videoModal.style.display === 'block') {
-            videoModal.style.display = 'none';
-            const video = videoModal.querySelector('video');
-            if (video) {
-                video.pause();
-                video.currentTime = 0;
-            }
+        this.max = 10;
+        this.perspective = 1000;
+        this.scale = 1.05;
+        this.speed = 400;
+
+        this.init();
+    }
+
+    init() {
+        this.element.addEventListener('mouseenter', this.onMouseEnter.bind(this));
+        this.element.addEventListener('mousemove', this.onMouseMove.bind(this));
+        this.element.addEventListener('mouseleave', this.onMouseLeave.bind(this));
+    }
+
+    onMouseEnter() {
+        this.width = this.element.offsetWidth;
+        this.height = this.element.offsetHeight;
+        this.element.style.transition = `transform ${this.speed}ms cubic-bezier(.03,.98,.52,.99)`;
+
+        if (!this.element.querySelector('.js-tilt-glare')) {
+            const glare = document.createElement('div');
+            glare.classList.add('js-tilt-glare');
+            glare.style.cssText = 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 100%); opacity: 0; pointer-events: none; z-index: 100;';
+            this.element.appendChild(glare);
         }
-    });
+    }
+
+    onMouseMove(event) {
+        this.element.style.transition = 'none';
+        const rect = this.element.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const xPercentage = x / this.width;
+        const yPercentage = y / this.height;
+        const rotateX = (this.max * -1) + (yPercentage * this.max * 2);
+        const rotateY = this.max - (xPercentage * this.max * 2);
+
+        this.element.style.transform = `perspective(${this.perspective}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${this.scale}, ${this.scale}, ${this.scale})`;
+
+        const glare = this.element.querySelector('.js-tilt-glare');
+        if (glare) {
+            glare.style.opacity = '1';
+            glare.style.transform = `translateX(${xPercentage * 10}px) translateY(${yPercentage * 10}px)`;
+        }
+    }
+
+    onMouseLeave() {
+        this.element.style.transition = `transform ${this.speed}ms cubic-bezier(.03,.98,.52,.99)`;
+        this.element.style.transform = `perspective(${this.perspective}px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        const glare = this.element.querySelector('.js-tilt-glare');
+        if (glare) glare.style.opacity = '0';
+    }
 }
-
-// ==========================================
-// PARTICLE ENHANCEMENT
-// ==========================================
-function createParticles() {
-    const particlesContainer = document.querySelector('.particles-bg');
-    if (!particlesContainer) return;
-
-    for (let i = 0; i < 10; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.style.top = Math.random() * 100 + '%';
-        particle.style.left = Math.random() * 100 + '%';
-        particle.style.animationDelay = Math.random() * 5 + 's';
-        particle.style.animationDuration = (12 + Math.random() * 8) + 's';
-        particlesContainer.appendChild(particle);
-    }
-}
-
-document.addEventListener('DOMContentLoaded', createParticles);
-
-// ==========================================
-// KEYBOARD NAVIGATION
-// ==========================================
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Home') {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    if (e.key === 'End') {
-        e.preventDefault();
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-    }
+document.addEventListener('DOMContentLoaded', () => {
+    const tiltElements = document.querySelectorAll('.cert-card, .project-card, .skill-category-circular');
+    tiltElements.forEach(element => new VanillaTilt(element));
 });
 
 // ==========================================
-// HANDLE EXTERNAL LINKS
+// 7. SCROLL REVEAL ANIMATIONS
 // ==========================================
-document.querySelectorAll('a[href^="http"]').forEach(link => {
-    if (!link.hasAttribute('target')) {
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener noreferrer');
-    }
+document.addEventListener('DOMContentLoaded', () => {
+    const revealElements = document.querySelectorAll('.section-title, .about-content-grid, .project-card, .cert-card, .skill-category-circular, .contact-container, .hero-content');
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+    revealElements.forEach((el, index) => {
+        el.classList.add('reveal');
+        if (el.classList.contains('project-card') || el.classList.contains('cert-card')) {
+            el.style.transitionDelay = `${(index % 3) * 0.1}s`;
+        }
+        revealObserver.observe(el);
+    });
 });
 
 // ==========================================
-// CONSOLE WELCOME MESSAGE
+// 8. LEVEL UP SYSTEM (GAMIFICATION)
 // ==========================================
-console.log('%c👋 Welcome to Komal\'s Portfolio!', 'color: #c0ff00; font-size: 24px; font-weight: bold;');
-console.log('%c🚀 Ultra Enhanced Design with ALL Animations!', 'color: #c5c6c7; font-size: 16px;');
-console.log('%c✨ Cursor Trail | ⌨️ Typing Effect | 📊 Progress Bar', 'color: #c5c6c7; font-size: 14px;');
-console.log('%c🎯 Counters | 🌈 Gradients | 🧲 Magnetic Buttons', 'color: #c5c6c7; font-size: 14px;');
-console.log('%c💼 Looking for internship opportunities!', 'color: #c5c6c7; font-size: 14px;');
-console.log('%c📧 Contact: isaaz200623@gmail.com', 'color: #c0ff00; font-size: 14px;');
+document.addEventListener('DOMContentLoaded', () => {
+    const xpBar = document.querySelector('.xp-bar-fill');
+    const levelDisplay = document.getElementById('currentLevel');
+    const levelToast = document.getElementById('levelUpToast');
+    const levelMessage = document.getElementById('levelMessage');
+    const sections = document.querySelectorAll('section');
+
+    let highestLevelReached = 1;
+    let toastTimeout;
+
+    function showLevelToast(level, message) {
+        if (!levelToast) return;
+        levelToast.querySelector('h3').textContent = `LEVEL ${level} UNLOCKED!`;
+        levelMessage.textContent = message;
+        levelToast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            levelToast.classList.remove('show');
+        }, 3000);
+    }
+
+    function updateGameStats() {
+        const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        if (xpBar) xpBar.style.width = `${scrollPercentage}%`;
+
+        sections.forEach((section, index) => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= window.innerHeight / 2 && rect.bottom >= 0) {
+                const currentLevel = index + 1;
+                if (currentLevel > highestLevelReached) {
+                    highestLevelReached = currentLevel;
+                    if (levelDisplay) levelDisplay.textContent = highestLevelReached;
+
+                    let msg = "";
+                    const id = section.id;
+                    if (id === 'about') msg = "Bio Data Analysis Complete!";
+                    else if (id === 'skills') msg = "New Abilities Acquired!";
+                    else if (id === 'projects') msg = "Project Archives Accessed!";
+                    else if (id === 'certifications') msg = "Credentials Verified!";
+                    else if (id === 'contact') msg = "BOSS STAGE: SEND MESSAGE!";
+                    else msg = "Exploring New Territory...";
+
+                    showLevelToast(highestLevelReached, msg);
+                }
+            }
+        });
+    }
+    window.addEventListener('scroll', updateGameStats);
+});
 
 // ==========================================
-// LOADING ANIMATION
+// 9. CUSTOM TECH CURSOR (CYBER-LIME)
 // ==========================================
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-    console.log('✅ Portfolio loaded with ALL animations!');
+document.addEventListener('DOMContentLoaded', () => {
+    // Only initialize if not a touch device
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    const cursorDot = document.querySelector('.cursor-dot');
+    const cursorOutline = document.querySelector('.cursor-dot-outline');
+    let mouseX = 0, mouseY = 0;
+    let outlineX = 0, outlineY = 0;
+
+    // Fast follow for dot
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        // Instant update for small dot
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+
+        // Slightly delayed update for outline uses requestAnimationFrame
+    });
+
+    // Smooth animation loop for outline
+    function animateCursor() {
+        // Linear interpolation for smooth lag
+        outlineX += (mouseX - outlineX) * 0.15;
+        outlineY += (mouseY - outlineY) * 0.15;
+
+        cursorOutline.style.left = `${outlineX}px`;
+        cursorOutline.style.top = `${outlineY}px`;
+
+        requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Hover Effects
+    const interactiveElements = document.querySelectorAll('a, button, input, textarea, .project-card, .cert-card, .skill-category-circular');
+
+    interactiveElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            document.body.classList.add('hovering');
+        });
+        el.addEventListener('mouseleave', () => {
+            document.body.classList.remove('hovering');
+        });
+    });
+
+    // Click Effects
+    document.addEventListener('mousedown', () => {
+        document.body.classList.add('clicking');
+        cursorOutline.style.transform = 'translate(-50%, -50%) scale(0.8)';
+    });
+
+    document.addEventListener('mouseup', () => {
+        document.body.classList.remove('clicking');
+        cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
 });
